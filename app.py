@@ -11,13 +11,7 @@ from nltk.stem.porter import PorterStemmer
 
 APP_ROOT = Path(__file__).resolve().parent
 
-def ensure_nltk_data():
-    try:
-        nltk.data.find("corpora/stopwords")
-    except LookupError:
-        nltk.download("stopwords", quiet=True)
 
-ensure_nltk_data()
 
 # Page Configuration
 st.set_page_config(
@@ -52,6 +46,11 @@ if 'history' not in st.session_state:
 @st.cache_resource
 def load_models_v2():
     import sklearn
+    try:
+        nltk.data.find("corpora/stopwords")
+    except LookupError:
+        nltk.download("stopwords", quiet=True)
+        
     model_path = APP_ROOT / "models" / "model.pkl"
     vectorizer_path = APP_ROOT / "models" / "vectorizer.pkl"
     try:
